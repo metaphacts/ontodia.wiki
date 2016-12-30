@@ -39,13 +39,44 @@ Ontodia is written in TypeScript language, uses npm dependencies and uses webpac
 
 If you don't use TypeScript, you can still use Ontodia library without any functionality degradation. However, for TypeScript users all needed type definitions are provided along with the library to use type information for type checking.
 
+Also, your options will vary on whether you use JavaScript modules/build tool.
+
+TODO: Describe the options.
+
+##Initialize Ontodia instance
+
+ props = {
+  onSaveDiagram: workspace => {
+    const layout = workspace.getModel().exportLayout();
+    console.log(layout);
+  },
+  ref: workspace => {
+    if (workspace) {
+      const model = workspace.getModel();
+      model.importLayout({
+        dataProvider: new DemoDataProvider(),
+        preloadedElements: {},
+        preloadedLinks: [],
+        layoutData: undefined,
+      });
+    }
+  },
+};
+
+ReactDOM.render(
+  React.createElement(Ontodia.Workspace, props),
+  document.getElementById('root')
+);
+
+
 ##Specifying data source
 
 Ontodia uses `data providers` to get the data into it's internal representation. Data providers are responsible to get graph structure from underlying storage and to get needed data on-the-fly for interactive navigation. For more information on data providers, address "How to write your own data provider".
 
 There are some available data providers:
-sparql endpoint with OWL
-Wikidata provider
+
+* sparql endpoint with OWL
+* Wikidata provider
 
 ##Provide a graph to visualize
 
