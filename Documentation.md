@@ -45,28 +45,28 @@ TODO: Describe the options.
 
 ##Initialize Ontodia instance
 
-` props = {`
-  `onSaveDiagram: workspace => {`
-    `const layout = workspace.getModel().exportLayout();`
-    `console.log(layout);`
-  `},`
-  `ref: workspace => {`
-    `if (workspace) {`
-      `const model = workspace.getModel();`
-      `model.importLayout({`
-        `dataProvider: new DemoDataProvider(),`
-        `preloadedElements: {},`
-        `preloadedLinks: [],`
-        `layoutData: undefined,`
-      `});`
-    `}`
-  `},`
-`};`
-
-ReactDOM.render(
-  React.createElement(Ontodia.Workspace, props),
-  document.getElementById('root')
-);
+    const props = {
+      onSaveDiagram: workspace => {
+        const layout = workspace.getModel().exportLayout();
+        console.log(layout);
+      },
+      ref: workspace => {
+        if (workspace) {
+          const model = workspace.getModel();
+          model.importLayout({
+            dataProvider: new DemoDataProvider(),
+            preloadedElements: {},
+            preloadedLinks: [],
+            layoutData: undefined,
+          });
+        }
+      },
+    };
+    
+    ReactDOM.render(
+      React.createElement(Ontodia.Workspace, props),
+      document.getElementById('root')
+    );
 
 
 ##Specifying data source
