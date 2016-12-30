@@ -25,6 +25,14 @@ There are graph visualization solutions, but they require for developer to prepa
 
 #How to use
 
+##Try it out
+
+To try the library, there are number of options:
+
+1) register with Ontodia.org service, create your data source and try to navigate through your data
+2) check out our live example at http://embed.plnkr.co/YPDRsHPIpJqFD7xNnPs3/
+3) clone ontodia repository and run `npm install && npm run demo`, point your browser to http://localhost:10444/ and browse through examples. You can see source files at `src/examples/`, try to modify them to see demos recompiled on-the-fly.
+
 ##Bundling with your application
 
 Ontodia is written in TypeScript language, uses npm dependencies and uses webpack to build JavaScript bundle. Ontodia builds is available in npm: https://www.npmjs.com/package/ontodia.
