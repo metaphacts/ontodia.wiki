@@ -2,7 +2,7 @@
 
 ## [[Quick start]]
 
-## [[Embedding into your application|embedding]]
+## [[Embedding into your application|Embedding]]
 
 ## Tutorials
 
