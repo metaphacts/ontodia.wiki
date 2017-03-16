@@ -14,9 +14,21 @@ However, for TypeScript users all needed type definitions are provided along wit
 
 # Using Ontodia as npm dependency
 
-# Loading Ontodia via <script>
+You can reference Ontodia npm package in your package.json and use it through modules. Ontodia have the following dependencies:
+ - react (peer dependency)
+ - react-dom (peer dependency)
+ - @types/backbone (peer dependency for TypeScript project)
+ - @types/react (peer dependency for TypeScript project)
+ - bootsrtap (runtime dependency)
+ - jquery (runtime dependency)
+ - font awesome (runtime dependency)
 
-Demo project
+There's example projects with sample html page and aligned build process:
+
+- [TypeScript example](https://github.com/ontodia-org/ontodia-typescript-example)
+- [JavaScript example](https://github.com/ontodia-org/ontodia-javascript-example) 
+
+# Loading Ontodia via <script>
 
 ## Building Ontodia with all dependencies
 
