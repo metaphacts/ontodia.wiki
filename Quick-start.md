@@ -6,8 +6,8 @@ To quickly start experimenting with Ontodia, there are two options:
 
 ## Run it locally
 
-Ontodia can be run on Linux, MacOS and Windows. You will need git, node.js 4+ and npm 3+ installed.
-For help with installing node.js on your platform please consult [guide](http://stackoverflow.com/documentation/node.js/1294/installing-node-js#t=201703161251073146781)
+Ontodia can be run on Linux, MacOS and Windows. You will need git, node.js 6+ and npm 3+ installed.
+For help with installing node.js on your platform please consult, for example, [this guide](http://stackoverflow.com/documentation/node.js/1294/installing-node-js#t=201703161251073146781).
 
 When everything's installed, run these commands
 
@@ -20,13 +20,34 @@ This will get you Ontodia sources, and install all of it's dependencies.
 Ontodia needs data, you need to provide a SPARQL endpoint URL in environment property. We've set simple dataset at https://library-ontodia-org.herokuapp.com/sparql to use in demonstration purposes.
 
 Then, for MacOS and Linux:
-  SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql npm run demo
+
+    SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql npm run demo
+
 For Windows:
-  set SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql
-  npm run demo
+
+    set SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql
+    npm run demo
 
 Output should be as follows (truncated)
-  
+     
+
+    > ontodia@0.4.0-dev.20170307 demo /home/yuricus/research/testOntodia/ontodia
+    > node ./node_modules/webpack-dev-server/bin/webpack-dev-server.js --port 10444 --config webpack.demo.config.js --content-base dist/
+
+    http://localhost:10444/webpack-dev-server/
+    webpack result is served from /
+    content is served from /home/yuricus/research/testOntodia/ontodia/dist
+    ts-loader: Using typescript@2.1.4 and /home/yuricus/research/testOntodia/ontodia/tsconfig.json
+    ....
+    ....
+    Child html-webpack-plugin for "wikidataGraph.html":
+    chunk    {0} wikidataGraph.html 530 kB [rendered]
+        [0] ./~/html-webpack-plugin/lib/loader.js!./src/examples/template.ejs 2.85 kB {0} [built]
+        [1] ./~/lodash/lodash.js 527 kB {0} [built]
+        [2] (webpack)/buildin/module.js 251 bytes {0} [built]
+    webpack: Compiled successfully.
+
+
 Point your browser to http://localhost:10444/sparql.html
 and you should see following screen:
 
