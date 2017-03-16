@@ -4,14 +4,14 @@
 
 ## Tutorials
 
-- [[Setting data provider options|data provider]]
-- [[Changing element and link templates|templates]]
-- [[Loading and saving diagram|load save]]
-- [[Compiling and running|compile-run]]
+- [[Building and running|Build and run]]
+- [[Connecting to SPARQL endpoint|Connecting to SPARQL]]
+- [[Changing element and link templates|Templates]]
+- [[Loading and saving diagram|Load and Save]]
 
-## [[Elements and links customization|templates]]
+## [[Elements and links customization|Templates]]
 
-## [[Customizing data provider|data provider]]
+## [[Customizing data provider|SPARQL data provider]]
 
 ## Contributing guidelines
 
