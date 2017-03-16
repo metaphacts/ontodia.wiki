@@ -23,9 +23,9 @@ This will get you Ontodia sources, and install all of it's dependencies.
 
 ### Specify the data source and run
 
-Ontodia needs data, you need to provide a SPARQL endpoint URL in environment property. We've set simple dataset at https://library-ontodia-org.herokuapp.com/sparql to use in demonstration purposes. You have to set SPARQL endpoint  in environmental variable 'SPARQL_ENDPOINT'. After that we're going to launch development server, which will compile TypeScript sources, bundle needed dependencies and launch simple HTTP server.
+Ontodia needs data, you need to provide a SPARQL endpoint URL in environment property. We've set simple dataset at https://library-ontodia-org.herokuapp.com/sparql to use in demonstration purposes. You have to set SPARQL endpoint  in environment variable 'SPARQL_ENDPOINT'. After that we're going to launch development server, which will compile TypeScript sources, bundle needed dependencies and launch simple HTTP server.
 
-Setting environmental variable differs for operating systems, for MacOS and Linux run:
+Setting environment variable differs for operating systems, for MacOS and Linux run:
 
     SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql npm run demo
 
