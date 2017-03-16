@@ -1,5 +1,3 @@
-# Ontodia library developer documentation
-
 ## [[Quick start]]
 
 ## [[Embedding into your application|Embedding]]
