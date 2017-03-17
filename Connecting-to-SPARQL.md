@@ -48,6 +48,6 @@ There are some preconfigured settings sets:
 - WikidataSettings - settings for Wikidata with Blazegraph's full text search
 - DBPediaSettings - settings for DBPedia, filtering out yago classes, with Virtuozo's full text search.
 
-For more information on available settings please consult extensive JSDoc in the sources (src/ontodia/data/sparql/sparqlDataProviderSettings.ts)
+For more information on available settings please consult extensive JSDoc in the sources (src/ontodia/data/sparql/sparqlDataProviderSettings.ts) and it's use in examples (src/examples/*.ts)
 
 # 
