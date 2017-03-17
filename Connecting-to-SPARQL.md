@@ -7,7 +7,7 @@ Ontodia has a concept of Data Provider to connect to data sources, and there is 
 
 # Connecting to SPARQL endpoint in demos
 
-Ontodia demos require setting URL of SPARQL endpoint in 'SPARQL_ENDPOINT' environment variable, it should be done before startup of the development server (see Quick Start or Embedding Examples).
+Ontodia demos require setting URL of SPARQL endpoint in 'SPARQL_ENDPOINT' environment variable, it should be done before startup of the development server (see [[Quick start]] or [[Embedding examples|Embedding]]).
 
 Default SparqlDataProvider settings will work with small datasets (up to ~50 000 triples), because data provider gathers statistics about class usage, and gathering this information on large data sets creates excessive loads on SPARQL server and will result in timeouts. Also, default full text search will traverse all the data and will be unrealistic with large data sets.
 
