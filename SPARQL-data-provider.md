@@ -1,0 +1,1 @@
+Work in progress, please see extensive JSDoc of (src/ontodia/data/provider.ts)
