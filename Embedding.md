@@ -4,17 +4,17 @@ Ontodia is written in [TypeScript language](https://www.typescriptlang.org), use
 
 Ontodia builds are available in npm repository: https://www.npmjs.com/package/ontodia.
 
-The main usage scenario for Ontodia is to use it as npm dependency in your project and package it along with other dependencies into your application by build and package system you use, however fallback to <script> loading also exists.
+The main integration scenario for Ontodia is to use it as an npm dependency in your project and package it along with other dependencies into your application by build and package system you use, however fallback to <script> loading also exists.
 
 # Usage of TypeScript language
 
-Though Ontodia is written in TypeScript, you can still use Ontodia library without any functionality degradation in JavaScript application, Ontodia build has JavaScript. 
+Though Ontodia is written in TypeScript, you can still use Ontodia library without any functionality degradation in JavaScript application, Ontodia build has JavaScript as well. 
 
 However, for TypeScript users all needed type definitions are provided along with the library to use type information for code completing, documentation and type checks.
 
 # Using Ontodia as npm dependency
 
-You can reference Ontodia npm package in your package.json and use it through modules. Ontodia have the following dependencies:
+You can reference Ontodia npm package in your package.json and use it through modules. Ontodia has the following dependencies:
  - react (peer dependency)
  - react-dom (peer dependency)
  - @types/backbone (peer dependency for TypeScript project)
@@ -23,7 +23,7 @@ You can reference Ontodia npm package in your package.json and use it through mo
  - jquery (runtime dependency)
  - font awesome (runtime dependency)
 
-There's example projects with sample html page and aligned build process:
+When engaging with Ontodia, you might want to take a look at a couple of example projects with sample html page and aligned build process:
 
 - [TypeScript example](https://github.com/ontodia-org/ontodia-typescript-example)
 - [JavaScript example](https://github.com/ontodia-org/ontodia-javascript-example) 
