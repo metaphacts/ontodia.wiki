@@ -18,13 +18,15 @@ When everything's installed, run these commands
     cd ontodia
     npm install
     
-This will get you Ontodia sources, and install all of it's dependencies.
+This will get you Ontodia sources, and install all of its dependencies.
 
 ### Specify the data source and run
 
-Ontodia needs data, you need to provide a SPARQL endpoint URL in environment property. We've set simple dataset at https://library-ontodia-org.herokuapp.com/sparql to use in demonstration purposes. You have to set SPARQL endpoint  in environment variable 'SPARQL_ENDPOINT'. After that we're going to launch development server, which will compile TypeScript sources, bundle needed dependencies and launch simple HTTP server.
+Ontodia needs to have an access to data, therefore you have to provide a SPARQL endpoint URL in environment property. We've set a simple dataset at https://library-ontodia-org.herokuapp.com/sparql to use for demonstration purposes. You have to set SPARQL endpoint in the environment variable 'SPARQL_ENDPOINT'. After that we're going to launch development server, which will compile TypeScript sources, bundle necessary dependencies and launch simple HTTP server.
 
-Setting environment variable differs for operating systems, for MacOS and Linux run:
+The steps for setting environment variable vary across operating systems. 
+
+For MacOS and Linux run:
 
     SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql npm run demo
 
@@ -33,7 +35,7 @@ For Windows run:
     set SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql
     npm run demo
 
-Output should be as follows (truncated)
+Output should be as follows (truncated):
 
     > ontodia@0.4.0-dev.20170307 demo /home/yuricus/research/testOntodia/ontodia
     > node ./node_modules/webpack-dev-server/bin/webpack-dev-server.js --port 10444 --config webpack.demo.config.js --content-base dist/
@@ -56,11 +58,11 @@ Point your browser to http://localhost:10444/sparql.html and you should see foll
 
 ### Modify page source
 
-To modify calls to Ontodia API, change file src/examples/sparql.ts, it will be recompiled and browser window would be updated automatically.
+To modify calls to Ontodia API, change file src/examples/sparql.ts - it will be recompiled and browser window would be updated automatically.
 
 ### Terminate development server
 
-To close development center, send interrupt Ctrl-C (Cmd-C) in the console.
+To close development center, send interrupt Ctrl+C (Cmd+C) in the console.
 
 
 
