@@ -15,9 +15,11 @@ When using Ontodia without any build pipeline, you need to have all dependencies
 
 # Running development version of Ontodia
 
-If you want just to experiment with Ontodia API or make some changes to the library, it can be run in development mode with many example configurations. Ontodia needs data, and you need to provide a SPARQL endpoint URL in environment property. We've set simple dataset at https://library-ontodia-org.herokuapp.com/sparql to use in demonstration purposes. You have to set SPARQL endpoint  in environment variable 'SPARQL_ENDPOINT'. To launch development server there's an 'demo' npm task.
+If you want just to experiment with Ontodia API or make some changes to the library, it can be launched in development mode with many example configurations. Ontodia requires an access to data, and you have to provide a SPARQL endpoint URL in environment property. We've set a simple dataset at https://library-ontodia-org.herokuapp.com/sparql to use for demonstration purposes. You need to set SPARQL endpoint in environment variable 'SPARQL_ENDPOINT'. For launching development server there's a special 'demo' npm task.
 
-Setting environment variable differs for operating systems, for MacOS and Linux run:
+Setting environment variable varies across operating systems. 
+
+For MacOS and Linux run:
 
     SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql npm run demo
 
