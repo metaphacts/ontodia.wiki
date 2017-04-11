@@ -6,7 +6,7 @@
 
 - [[Building and running|Build and run]]
 - [[Connecting to SPARQL endpoint|Connecting to SPARQL]]
-- [[Changing element and link templates|Templates]]
+- [[Changing element and link templates]]
 - [[Loading and saving diagram|Load and Save]]
 
 ## [[Elements and links customization|Templates]]
