@@ -1,5 +1,3 @@
-# Changing element and link templates
-
 ## Description
 
 Ontodia library provides ability to change visual style of any element on the paper.
