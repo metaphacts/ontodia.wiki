@@ -36,7 +36,7 @@ const props = {
     ref: onWorkspaceMounted,
     viewOptions: {
         linkStyleResolvers: NEW_LINK_STYLE_BUNDLE,
-        typeStyleResolvers: NEW_TYPE_STYLE_BUNDLE,
+        typeStyleResolvers: NEW_ELEMENT_STYLE_BUNDLE,
         templatesResolvers: NEW_ELEMENT_TEMPLATE_BUNDLE
     }
 };
@@ -70,7 +70,7 @@ function onWorkspaceMounted(workspace) {
     });
     
     workspace.diagram.registerElementStyleResolver(types => {
-    	return CUSTOM_STYLE;
+    	return CUSTOM_ELEMENT_STYLE;
     });
     
     workspace.diagram.registerTemplateResolver(types => {
