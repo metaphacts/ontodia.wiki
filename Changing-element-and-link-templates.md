@@ -1,3 +1,5 @@
+# Changing element and link templates
+
 Ontodia library provides ability to change visual style of any element on the paper.
 Not only color or icon can you change, but also any style or template of any element can be replaced by new one.
 
@@ -68,44 +70,13 @@ function onWorkspaceMounted(workspace) {
     });
     
     workspace.diagram.registerElementStyleResolver(types => {
-    	return {icon: 'ontodia-test-icon', color: 'red' };
+    	return CUSTOM_STYLE;
     });
     
     workspace.diagram.registerTemplateResolver(types => {
-    	return ExampleTemplate;
+    	return CUSTOM_TEMPLATE;
     });
 }
-
-const NEW_LINK_STYLE_BUNDLE = [
-    ...
-    types => {
-        return CUSTOM_LINK_STYLE;
-    }
-    ...
-];
-
-const NEW_TYPE_STYLE_BUNDLE = [
-    ...
-    types => {
-        return { icon: 'custom-ontodia-icon', color: 'red' };
-    }
-    ...
-];
-
-const NEW_ELEMENT_TEMPLATE_BUNDLE = [
-    ...
-    types => {
-        return CUSTOM_ELEMENT_TEMPLATE;
-    }
-    ...
-];
-
-
-const props = {
-    ref: onWorkspaceMounted
-};
-
-ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
 
 ```
 [Run example](https://jsfiddle.net/yf8jg0k0/10/)
