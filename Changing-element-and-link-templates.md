@@ -1,5 +1,5 @@
-Ontodia library provides ability to change visual style of any element on the paper.
-Not only color or icon can you change, but also any style or template of any element can be replaced by new one.
+Ontodia library provides an ability to change a visual style of any element on canvas. 
+Not only color or icon can you change, but also any style or template of any element can be replaced by a new one.
 
 ## Template examples
 
@@ -56,7 +56,7 @@ const ELEMENT_STYLE = { icon: 'ontodia-test-icon', color: 'red' };
 ```
 
 ## How to replace the default template bundles
-To refplace any default bundle just pass the new one as a part of viewOptions property for Workspace component.
+To replace any default bundle just pass the new one as a part of viewOptions property for Workspace component.
 
 ```
 const NEW_LINK_STYLE_BUNDLE = [
@@ -98,7 +98,7 @@ ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
 ```
 [Run example](https://jsfiddle.net/yf8jg0k0/12/)
 
-## How to add new template
+## How to add a new template
 To extend default bundles, use API of the DiagramView.
 
 ```
