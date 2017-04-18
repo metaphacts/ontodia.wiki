@@ -2,17 +2,17 @@
 
 ## Description
 
-Ontodia library provides ability to change visual style of any element on the paper.
-Not only color or icon can you change, but also any style or template of any element can be replaced by new one.
-If you want to change any of Ontodia element, there are three main things for you. It is a LinkStyle, a ElementTemplate and a CustomTypeStyle.
+Ontodia library provides an ability to change a visual style of any element on canvas. 
+Not only color or icon can you change, but also any style or template of any element can be replaced by a new one.
+If you want to change any of Ontodia's elements, there are three main things for you. It is a LinkStyle, an ElementTemplate and a CustomTypeStyle.
 
 ### LinkStyle
-The LinkStyle object describes the way how the link with specified type will be vizualized in the graph. You can change the thikness, color, type or even routing of the link.
+The LinkStyle object describes the way how the link with a specified type will be visualized on the graph. You can change the thickness, color, type or even routing of the link.
 A list of parameters is inherited from joint.js link element. (See details here: http://resources.jointjs.com/tutorial/link-styling)
 
 ### ElementTemplate
-The ElementTemplate is the markup which describes how a diagram element with specified id will look like.
-From code point of view the ElementTemplate is react component with a next object defined as a property of react component:
+The ElementTemplate is the markup, which describes how a diagram element with a specified id will look like.
+From the code perspective the ElementTemplate is a react component with a next object defined as a property of a react component:
 ```
 interface TemplateProps {
     types: string;
@@ -26,8 +26,8 @@ interface TemplateProps {
     props?: Dictionary<Property>;
 }
 ```
-The simplest Element Template can looks like:
-#### template.tsx:
+The simplest Element Template can looks like this:
+#### template.ts:
 ```
 class CustomElementTemplate extends React.Component {
     render() {
@@ -55,11 +55,11 @@ class CustomElementTemplate extends React.Component {
 ```
 
 ### CustomTypeStyle
-The CustomTypeStyle is an object which contains two fields - a color and an icon:
+The CustomTypeStyle is an object, which contains two fields - a color and an icon:
 ```
 const customTypeStyle = {color: '#eaac77', icon: 'ontodia-person-icon'};
 ```
-Both fields have string as type format. Color is represented as a value from css (for example: '#aaffbb' or 'rgb(100, 255, 50)'). The icon field represented as string as well, and actually it is a name of a css-class, which can looks like as:
+Both fields have string as type format. Color is represented as a value from css (for example: '#aaffbb' or 'rgb(100, 255, 50)'). The icon field is represented as string as well, and actually it is a name of a css-class, which can looks like the following:
 ```
 .ontodia-person-icon::after {
   content: "\1F464";
@@ -73,10 +73,9 @@ Both fields have string as type format. Color is represented as a value from css
 
 ## Applying templates
 
-Ontodia already has number of default LinksStyles, ElementTemplates, CustomTypeStyle, and there are special rules for describing which template or style is for which types. These rulres are defined as a Resolvers. Resolver is a function which obtain a number of types, represented as an array of strings, and returns one of the objects we was talking about or can returns undefined value. 
-(the LinkStyle, the ElementTemplate, CustomTypeStyle, undefined)
+Ontodia already has a number of default LinksStyles, ElementTemplates, CustomTypeStyle, and there are special rules for describing, which template assigned to what types of elements. These rules are defined as Resolvers. The Resolver is a function, which obtains a number of types, represented as an array of strings, and returns one of the objects we were talking about earlier or can return an undefined value (the LinkStyle, the ElementTemplate, CustomTypeStyle, undefined).
 
-As far as we are talking about three things - the LinkStyle, the ElementTemplate and the CustomTypeStyle, there are three types of resolvers:
+Since we are have already mentioned the three things - the LinkStyle, the ElementTemplate and the CustomTypeStyle, there are three types of resolvers:
 
 ### LinkStyleResolver - rules for LinkStyles
 ```
@@ -119,13 +118,13 @@ function typeStyleResolver (types: string[]) {
 }
 ```
 
-There are default bundles for each type of resolvers.They provide templates for every element on the paper.   
-When you place element on the graph, Ontodia's trying to get an ElementTemplate and a CustomTypeStyle for element, if it's node, or LinkStyle, if it's link (edge). When there isn't any special rules for some specific type, the element obtains a basic template and a default icon, or if we talking about link - a basic LinkStyle.
+There are default bundles for each type of resolvers. They provide templates for every element on canvas.   
+When you place an element on the graph, Ontodia is trying to get an ElementTemplate and a CustomTypeStyle for the element, if it's a node, or LinkStyle, if it's a link (edge). If there is no special rule for some specific type, the element obtains a basic template and a default icon, or if we are talking about links - a basic LinkStyle.
 
-On the way of applying templates created by yourself you can chose two ways to go.
+When applying templates created by yourself you can chose two ways to go.
 
 ## Replacing the default bundle
-The first way is to override the whole default bundle of resolvers, whether it's templateResolvers bundle or any of other resolver-bundles. You can do it during the initialization of ontodia, by passing the bundle as a part of viewOptions property for Workspace component.
+The first way is to override the whole default bundle of resolvers, whether it's templateResolvers bundle or any other resolver-bundles. You can do it on initialization stage of ontodia, by passing the bundle as a part of viewOptions property for Workspace component.
 
     DiagramViewOptions: https://github.com/ontodia-org/ontodia/blob/master/src/ontodia/diagram/view.ts
     Workspace: https://github.com/ontodia-org/ontodia/blob/master/src/ontodia/workspace/workspace.ts
@@ -299,7 +298,7 @@ ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
 [Run example](https://jsfiddle.net/yf8jg0k0/6/)
 
 ## Extending the existing bundle
-The second way is to extend bundle, which ontodia uses, by new resolvers. After the initialization of Ontodia, (you can subscribe on a specific events or just provide callBack into the workspace) use API of the DiagramView to extend the default bundles.
+The second way to extend a bundle, which ontodia uses, is by creating new resolvers. Upon the initialization of Ontodia, (you can subscribe on specific events or just provide callBack into the workspace) use API of the DiagramView to extend the default bundles.
 ```
 Workspace: {
     ...
