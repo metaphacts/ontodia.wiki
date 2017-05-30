@@ -4,7 +4,7 @@ Not only color or icon can you change, but also any style or template of any ele
 ## Template examples
 
 ### Element template
-```
+```js
 class ELEMENT_TEMPLATE extends React.Component {
     render() {
         return React.createElement(
@@ -20,7 +20,7 @@ class ELEMENT_TEMPLATE extends React.Component {
 ```
 
 ### Link template
-```
+```js
 const LINK_STYLE = {
   connection: {
     stroke: '#3c4260',
@@ -51,14 +51,14 @@ const LINK_STYLE = {
 ```
 
 ### Element style
-```
+```js
 const ELEMENT_STYLE = { icon: 'ontodia-test-icon', color: 'red' };
 ```
 
 ## How to replace the default template bundles
 To replace any default bundle just pass the new one as a part of viewOptions property for Workspace component.
 
-```
+```js
 const NEW_LINK_STYLE_BUNDLE = [
     ...
     types => {
@@ -101,7 +101,7 @@ ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
 ## How to add a new template
 To extend default bundles, use API of the DiagramView.
 
-```
+```js
 function onWorkspaceMounted(workspace) {
     if (!workspace) { return; }
 
