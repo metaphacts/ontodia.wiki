@@ -15,4 +15,4 @@
 
 ## Contributing guidelines
 
-Please follow [Styleguide](https://github.com/ontodia-org/ontodia/blob/master/STYLEGUIDE.md) and submit pull request.
+Please follow [style guide](https://github.com/ontodia-org/ontodia/blob/master/STYLEGUIDE.md) and submit pull request.
