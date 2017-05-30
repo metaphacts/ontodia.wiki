@@ -5,7 +5,7 @@ Diagram layout data is an object that is safely serializable to JSON.
 
 ## Using the API ## 
 
-Please see examples and usage at https://github.com/ontodia-org/ontodia/blob/master/src/examples/demo.ts
+Please see examples and usage at [src/examples/demo.ts](https://github.com/ontodia-org/ontodia/blob/master/src/examples/demo.ts)
 
 ### Saving the diagram ###
 
