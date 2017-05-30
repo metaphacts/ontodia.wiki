@@ -11,7 +11,7 @@ Please see examples and usage at https://github.com/ontodia-org/ontodia/blob/mas
 
 You can store a diagram by providing onSaveDiagram handler to Workspace properties. It's called when the user clicks "Save Diagram" button. You can access current diagram geometry with `workspace.getModel().exportLayout()`.
 
-```
+```ts
 const props: WorkspaceProps & ClassAttributes<Workspace> = {
     ref: onWorkspaceMounted,
     onSaveDiagram: workspace => {
@@ -26,9 +26,7 @@ const props: WorkspaceProps & ClassAttributes<Workspace> = {
 
 A diagram can be loaded by passing stored layout when initializing the diagram. There is validateLinks option that will force Ontodia to check whether all the links are alive before displaying it to the user.
 
-```
+```js
 const layoutData = ...;
-model.importLayout(
-{layoutData, dataProvider: new DemoDataProvider(), validateLinks: true});
+model.importLayout({layoutData, dataProvider: new DemoDataProvider(), validateLinks: true});
 ```
-
