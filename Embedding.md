@@ -4,7 +4,7 @@ Ontodia is written in [TypeScript language](https://www.typescriptlang.org), use
 
 Ontodia builds are available in npm repository: https://www.npmjs.com/package/ontodia.
 
-The main integration scenario for Ontodia is to use it as an npm dependency in your project and package it along with other dependencies into your application by build and package system you use, however fallback to <script> loading also exists.
+The main integration scenario for Ontodia is to use it as an npm dependency in your project and package it along with other dependencies into your application by build and package system you use, however fallback to `<script>` loading also exists.
 
 # Usage of TypeScript language
 
@@ -14,21 +14,24 @@ However, for TypeScript users all needed type definitions are provided along wit
 
 # Using Ontodia as npm dependency
 
-You can reference Ontodia npm package in your package.json and use it through modules. Ontodia has the following dependencies:
- - react (peer dependency)
- - react-dom (peer dependency)
- - @types/backbone (peer dependency for TypeScript project)
- - @types/react (peer dependency for TypeScript project)
- - bootsrtap (runtime dependency)
- - jquery (runtime dependency)
- - font awesome (runtime dependency)
+You can reference Ontodia npm package in your `package.json` and use it through modules. Ontodia has the following dependencies:
+
+name         | dependency type
+-------------|----------------
+`react` | peer dependency
+`react-dom` | peer dependency
+`@types/backbone` | peer dependency required only for TypeScript projects
+`@types/react` | peer dependency required only for TypeScript projects
+`jquery` | runtime dependency
+[Bootstrap 3](http://getbootstrap.com/) | runtime dependency
+[Font Awesome](http://fontawesome.io/) | runtime dependency
 
 When engaging with Ontodia, you might want to take a look at a couple of example projects with sample html page and aligned build process:
 
 - [TypeScript example](https://github.com/ontodia-org/ontodia-typescript-example)
 - [JavaScript example](https://github.com/ontodia-org/ontodia-javascript-example) 
 
-# Loading Ontodia via <script>
+# Loading Ontodia via `<script>`
 
 ## Building Ontodia with all dependencies
 
@@ -45,7 +48,7 @@ To bootstrap Ontodia, you will have to include some other dependencies by yourse
 - React-DOM
 - Bootstrap JS & CSS & Theme
 - JQuery (dependency of Bootstrap JS)
-- FontAwesome
+- Font Awesome
 
 We've created [JSFiddle example](https://jsfiddle.net/yf8jg0k0/2/).
 
@@ -90,7 +93,7 @@ The resulting code will look like this:
     }
 
     const props = {
-        ref: onWorkspaceMounted,    
+        ref: onWorkspaceMounted,
     };
 
     const container = document.createElement('div');
