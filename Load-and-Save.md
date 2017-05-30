@@ -28,5 +28,9 @@ A diagram can be loaded by passing stored layout when initializing the diagram. 
 
 ```js
 const layoutData = ...;
-model.importLayout({layoutData, dataProvider: new DemoDataProvider(), validateLinks: true});
+model.importLayout({
+    layoutData,
+    dataProvider: new DemoDataProvider(),
+    validateLinks: true
+});
 ```
