@@ -26,8 +26,8 @@ This problem is not unique to Ontodia and all JavaScript developers calling thir
 The decision on how to deal with this problem in your case depends on your environment and more than one option could be chosen. 
 
 Some examples:
-- SPARQL endpoint may have CORS enabled and you can specify endpoint URL directly with `SparqlDataProvider`. This is the case of DBPedia and Ontodia's DBPedia example nakes use of it. (see [[src/examples/dbpedia.ts|https://github.com/ontodia-org/ontodia/blob/master/src/examples/dbpedia.ts]])
-- Ontodia development server proxies all with forwarding requests from `/sparql-endpoint` to URL specified in `SPARQL_ENDPOINT` environment variable (see `devServer` property at [[webpack.demo.config.js|https://github.com/ontodia-org/ontodia/blob/master/webpack.demo.config.js]])
+- SPARQL endpoint may have CORS enabled and you can specify endpoint URL directly with `SparqlDataProvider`. This is the case of DBPedia and Ontodia's DBPedia example nakes use of it. (see [src/examples/dbpedia.ts](https://github.com/ontodia-org/ontodia/blob/master/src/examples/dbpedia.ts))
+- Ontodia development server proxies all with forwarding requests from `/sparql-endpoint` to URL specified in `SPARQL_ENDPOINT` environment variable (see `devServer` property at [webpack.demo.config.js](https://github.com/ontodia-org/ontodia/blob/master/webpack.demo.config.js))
 - JSFiddle example of Ontodia use CORS-enabled SPARQL endpoint at https://library-ontodia-org.herokuapp.com/sparql
 
 # SparqlDataProvider options and settings
@@ -51,4 +51,4 @@ There is a number of pre-configured sets for settings:
 - `WikidataSettings` - settings for Wikidata with Blazegraph's full text search
 - `DBPediaSettings` - settings for DBPedia, filtering out yago classes, with Virtuozo's full text search made use of.
 
-For more information on available settings please consult extensive JSDoc in the sources ([[sparqlDataProviderSettings.ts|https://github.com/ontodia-org/ontodia/blob/master/src/ontodia/data/sparql/sparqlDataProviderSettings.ts]]) and its use in examples ([[src/examples|https://github.com/ontodia-org/ontodia/tree/master/src/examples]]).
+For more information on available settings please consult extensive JSDoc in the sources ([sparqlDataProviderSettings.ts](https://github.com/ontodia-org/ontodia/blob/master/src/ontodia/data/sparql/sparqlDataProviderSettings.ts)) and its use in examples ([src/examples](https://github.com/ontodia-org/ontodia/tree/master/src/examples)).
