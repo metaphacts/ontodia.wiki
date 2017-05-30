@@ -52,66 +52,68 @@ To bootstrap Ontodia, you will have to include some other dependencies by yourse
 
 We've created [JSFiddle example](https://jsfiddle.net/yf8jg0k0/2/).
 
-The resulting code will look like this: 
+The resulting code will look like this:
 
-    <html><head>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.1/jquery.min.js"></script>
-    <script type="text/javascript" src="https://library-ontodia-org.herokuapp.com/assets/0.4.0-dev.20170315/ontodia.js"></script>
-    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css">
-    <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react/15.4.0/react.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react/15.4.0/react-dom.js"></script>
+```html
+<html>
 
-    <style type="text/css">
-        html, body, #root {
-            height: 100%;
-            overflow: hidden;
-            margin: 0;
-            padding: 0;
-        }
-    </style>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.1/jquery.min.js"></script>
+  <script type="text/javascript" src="https://library-ontodia-org.herokuapp.com/assets/0.4.0-dev.20170315/ontodia.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css">
+  <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react/15.4.0/react.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react/15.4.0/react-dom.js"></script>
 
-    <script type="text/javascript">//<![CDATA[
-    window.onload=function(){
-    function onWorkspaceMounted(workspace) {
+  <style type="text/css">
+    html,
+    body,
+    #root {
+      height: 100%;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+
+  <script type="text/javascript">
+    //<![CDATA[
+    window.onload = function () {
+      function onWorkspaceMounted(workspace) {
         if (!workspace) { return; }
 
         const model = workspace.getModel();
-            
-        model.importLayout({        
-            dataProvider: new Ontodia.SparqlDataProvider({
-                endpointUrl: 'https://library-ontodia-org.herokuapp.com/sparql',
-                imagePropertyUris: [                
-                    'http://xmlns.com/foaf/0.1/img',
-                ],
-                queryMethod: Ontodia.SparqlQueryMethod.GET
-            }, Ontodia.OWLStatsSettings),
+
+        model.importLayout({
+          dataProvider: new Ontodia.SparqlDataProvider({
+            endpointUrl: 'https://library-ontodia-org.herokuapp.com/sparql',
+            imagePropertyUris: [
+              'http://xmlns.com/foaf/0.1/img',
+            ],
+            queryMethod: Ontodia.SparqlQueryMethod.GET
+          }, Ontodia.OWLStatsSettings),
         });
-    }
+      }
 
-    const props = {
+      const props = {
         ref: onWorkspaceMounted,
-    };
+      };
 
-    const container = document.createElement('div');
-    container.id = 'root';
-    document.body.appendChild(container);
-    ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
+      const container = document.createElement('div');
+      container.id = 'root';
+      document.body.appendChild(container);
+      ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
 
-    }//]]> 
+    }//]]>
+  </script>
+</head>
 
-    </script>
+<body>
+  <div id="container"></div>
+</body>
 
-    
-    </head>
-
-    <body>
-    <div id="container">
-
-    </div>
-    
-    </body>
-    </html>
+</html>
+```
