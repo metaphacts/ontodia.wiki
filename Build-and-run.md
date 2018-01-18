@@ -5,7 +5,7 @@ For help with installing node.js on your platform please consult, for example, [
 
 # Installing dependencies
 
-To install Ontodia dependencies, you should run from the project directory:
+Before building or running Ontodia, you should install Ontodia dependencies, to do this run from the project directory:
 
     npm install
 
