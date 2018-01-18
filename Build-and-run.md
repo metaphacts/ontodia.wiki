@@ -3,6 +3,12 @@
 Ontodia can be run on Linux, MacOS and Windows. You will need git, node.js 6+ and npm 3+ installed.
 For help with installing node.js on your platform please consult, for example, [this guide](http://stackoverflow.com/documentation/node.js/1294/installing-node-js#t=201703161251073146781).
 
+# Installing dependencies
+
+To install Ontodia dependencies, you should run from the project directory:
+
+    npm install
+
 # Building Ontodia bundle
 
 To build Ontodia bundle, you have to run npm task 'build'. This task will produce bundled version of Ontodia and TypeScript definitions without peer dependencies to use in your project  (see [TypeScript example](https://github.com/ontodia-org/ontodia-typescript-example) and [JavaScript example](https://github.com/ontodia-org/ontodia-javascript-example) )
