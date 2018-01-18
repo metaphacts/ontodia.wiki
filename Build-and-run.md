@@ -33,3 +33,5 @@ For Windows run:
 
     set SPARQL_ENDPOINT=https://library-ontodia-org.herokuapp.com/sparql
     npm run demo
+
+Upon starting, Ontodia will be accessible at http://localhost:10444/, to switch Ontodia to work with SPARQL endpoint data, select "sparql" from the top-right dropdown list.
