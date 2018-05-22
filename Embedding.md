@@ -1,6 +1,6 @@
 # Technological overview
 
-Ontodia is written in [TypeScript language](https://www.typescriptlang.org), uses [npm](https://www.npmjs.com/) package manager for dependencies and uses [webpack](https://webpack.js.org/) to build JavaScript bundle. 
+Ontodia is written in [TypeScript language](https://www.typescriptlang.org), uses [npm](https://www.npmjs.com/) package manager for dependency managment and [webpack](https://webpack.js.org/) to build JavaScript bundle.
 
 Ontodia builds are available in npm repository: https://www.npmjs.com/package/ontodia.
 
@@ -20,10 +20,7 @@ name         | dependency type
 -------------|----------------
 `react` | peer dependency
 `react-dom` | peer dependency
-`@types/backbone` | peer dependency required only for TypeScript projects
-`@types/react` | peer dependency required only for TypeScript projects
-`jquery` | runtime dependency
-[Bootstrap 3](http://getbootstrap.com/) | runtime dependency
+`@types/react` | typings dependency required only for TypeScript projects
 [Font Awesome](http://fontawesome.io/) | runtime dependency
 
 When engaging with Ontodia, you might want to take a look at a couple of example projects with sample html page and aligned build process:
@@ -39,18 +36,16 @@ Ontodia requires some dependencies to run, and default npm build of Ontodia does
 
     BUNDLE_PEERS=true npm run build
 
-Bundle will be at dist/ontodia.js
+Bundle will be built at `dist/ontodia.js`
 
 ## Including it into your project.
 
 To bootstrap Ontodia, you will have to include some other dependencies by yourself:
 - React
 - React-DOM
-- Bootstrap JS & CSS & Theme
-- JQuery (dependency of Bootstrap JS)
-- Font Awesome
+- Font Awesome fonts and CSS
 
-We've created [JSFiddle example](https://jsfiddle.net/yf8jg0k0/2/).
+We've created [JSFiddle example](https://jsfiddle.net/yf8jg0k0/21/).
 
 The resulting code will look like this:
 
@@ -59,14 +54,10 @@ The resulting code will look like this:
 
 <head>
   <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.1/jquery.min.js"></script>
-  <script type="text/javascript" src="https://library-ontodia-org.herokuapp.com/assets/0.4.0-dev.20170315/ontodia.js"></script>
-  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <script type="text/javascript" src="https://unpkg.com/ontodia@0.8.0/dist/ontodia-full.min.js"></script>
   <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css">
-  <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react/15.4.0/react.js"></script>
-  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react/15.4.0/react-dom.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react/15.6.2/react.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/15.6.2/react-dom.js"></script>
 
   <style type="text/css">
     html,
