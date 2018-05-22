@@ -1,6 +1,6 @@
 To quickly start experimenting with Ontodia, there are two options:
 
-- use prepared JSFiddle at https://jsfiddle.net/yf8jg0k0/21/
+- use prepared JSFiddle at https://jsfiddle.net/yf8jg0k0/25/
 - clone sources, compile and run it locally
 
 ## Run it locally
