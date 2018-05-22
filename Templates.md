@@ -4,11 +4,29 @@
 
 Ontodia library provides an ability to change a visual style of any element on canvas. 
 Not only color or icon can you change, but also any style or template of any element can be replaced by a new one.
-If you want to change any of Ontodia's elements, there are three main things for you: `LinkStyle`, `ElementTemplate` and `CustomTypeStyle`.
+If you want to change any of Ontodia's elements, there are three main things for you: `LinkTemplate`, `ElementTemplate` and `CustomTypeStyle`.
 
-### `LinkStyle`
-The `LinkStyle` object describes the way how the link with a specified type will be visualized on the graph. You can change the thickness, color, type or even routing of the link.
-A list of parameters is inherited from joint.js link element. (See details here: http://resources.jointjs.com/tutorial/link-styling)
+### `LinkTemplate` and `LinkStyle`
+Applied `LinkTemplate` determines link markers and allows to override style for each link instance with `LinkStyle`. The `LinkStyle` object describes the way how the link with a specified type will be visualized on the graph. You can change the thickness, color, type or even routing of the link:
+```ts
+interface LinkTemplate {
+    markerSource?: LinkMarkerStyle;
+    markerTarget?: LinkMarkerStyle;
+    renderLink?(link: LinkModel): LinkStyle;
+}
+
+export interface LinkStyle {
+    connection?: {
+        fill?: string;
+        stroke?: string;
+        'stroke-width'?: number;
+        'stroke-dasharray'?: string;
+    };
+    label?: LinkLabel;
+    properties?: LinkLabel[];
+    connector?: { name?: string; args?: {}; };
+}
+```
 
 ### `ElementTemplate`
 The `ElementTemplate` is the markup, which describes how a diagram element with a specified id will look like.
@@ -27,24 +45,25 @@ interface TemplateProps {
 }
 ```
 The simplest Element Template can looks like this:
-#### template.ts:
 ```ts
+/* template.tsx */
+
 class CustomElementTemplate extends React.Component {
     render() {
-        return React.createElement(
-            'div', {
-                className: 'example-template',
-                style: {borderColor: this.props.color}
-            },
-            React.createElement('div', {className: this.props.icon}),
-            React.createElement('label', {}, this.props.label)
+        return (
+            <div className='example-template'
+                style={{borderColor: this.props.color}}>
+                <div className={this.props.icon} />
+                <div className='example-label'>{this.props.label}</div>
+            </div>
         );
     }
 }
 
 ```
-#### template.css:
 ```css
+/* template.css */
+
 .template-1-first-class {
   border-radius: 100px;
   background-color: white;
@@ -75,20 +94,22 @@ Both fields have string as type format. Color is represented as a value from css
 
 Ontodia already has a number of default `LinksStyle`s, `ElementTemplate`s, `CustomTypeStyle`s, and there are special rules for describing, which template assigned to what types of elements. These rules are defined as Resolvers. The Resolver is a function, which obtains a number of types, represented as an array of strings, and returns one of the objects we were talking about earlier or can return `undefined` (the `LinkStyle`, the `ElementTemplate`, `CustomTypeStyle`).
 
-Since we are have already mentioned the three things - the `LinkStyle`, the `ElementTemplate` and the `CustomTypeStyle`, there are three types of resolvers:
+Since we are have already mentioned the three things, including `LinkTemplate`, `ElementTemplate` and `CustomTypeStyle`, there are three types of resolvers:
 
-### `LinkStyleResolver` - rules for `LinkStyles`
+### `LinkTemplateResolver` (overrides `LinkTemplate`)
 ```ts
-function linkStyleResolver (types: string[]) {
-    const LINK_TYPE_OF: LinkStyle = {
-        connection: {
-            stroke: '#8cd965',
-            'stroke-width': 2,
-        },
+function linkTemplateResolver(types: string[]) {
+    const LINK_TYPE_OF: LinkTemplate = {
         markerTarget: {
             fill: '#8cd965',
             stroke: '#5b9a3b',
         },
+        renderLink: () => ({
+            connection: {
+                stroke: '#8cd965',
+                'stroke-width': 2,
+            },
+        }),
     };
     if (types.indexOf('http://www.w3.org/1999/02/22-rdf-syntax-ns#type') !== -1) {
         return LINK_TYPE_OF;
@@ -97,9 +118,9 @@ function linkStyleResolver (types: string[]) {
     }
 }
 ```
-### `TemplateResolver` - rules for `ElementTemplates`
+### `TemplateResolver` (overrides `ElementTemplate`)
 ```ts
-function templateResolver (types: string[]) {
+function templateResolver(types: string[]) {
     if (types.indexOf('http://www.w3.org/2000/01/rdf-schema#Class') !== -1) {
         return CustomElementTemplate;
     } else {
@@ -107,11 +128,11 @@ function templateResolver (types: string[]) {
     }
 }
 ```
-### `TypeStyleResolver` - rules for `CustomTypeStyles`
+### `TypeStyleResolver` (overrides `CustomTypeStyle`)
 ```ts
-function typeStyleResolver (types: string[]) {
+function typeStyleResolver(types: string[]) {
     if (types.indexOf('http://www.w3.org/2000/01/rdf-schema#Class') !== -1) {
-        return { color: '#eaac77', icon: 'ontodia-class-icon' };
+        return {color: '#eaac77', icon: 'ontodia-class-icon'};
     } else {
         return undefined;
     }
@@ -119,7 +140,7 @@ function typeStyleResolver (types: string[]) {
 ```
 
 There are default bundles for each type of resolvers. They provide templates for every element on canvas.   
-When you place an element on the graph, Ontodia is trying to get an `ElementTemplate` and a `CustomTypeStyle` for the element, if it's a node, or `LinkStyle`, if it's a link (edge). If there is no special rule for some specific type, the element obtains a basic template and a default icon, or if we are talking about links - a basic `LinkStyle`.
+When you place an element on the graph, Ontodia is trying to get an `ElementTemplate` and a `CustomTypeStyle` for the element, if it's a node, or `LinkTemplate`, if it's a link (edge). If there is no special rule for some specific type, the element obtains a basic template and a default icon, or if we are talking about links - a basic `LinkTemplate`.
 
 When applying templates created by yourself you can chose two ways to go.
 
@@ -127,8 +148,9 @@ When applying templates created by yourself you can chose two ways to go.
 The first way is to override the whole default bundle of resolvers, whether it's templateResolvers bundle or any other resolver-bundles. You can do it on initialization stage of Ontodia, by passing the bundle as a part of `viewOptions` (see [`DiagramViewOptions`](https://github.com/ontodia-org/ontodia/blob/master/src/ontodia/diagram/view.ts)) property for [`Workspace`](https://github.com/ontodia-org/ontodia/blob/master/src/ontodia/workspace/workspace.ts) component.
 
 #### `LinkStyle` + `ElementStyle` example:
-* css:
 ```css
+/* link-and-element-style-example.css */
+
 .ontodia-test-icon::after {
   content: "+";
   font-weight: bold;
@@ -139,8 +161,9 @@ The first way is to override the whole default bundle of resolvers, whether it's
   font-style: normal;
 }
 ```
-* js:
 ```js
+/* link-and-element-style-example.js */
+
 function onWorkspaceMounted(workspace) {
     if (!workspace) { return; }
 
@@ -157,11 +180,7 @@ function onWorkspaceMounted(workspace) {
     });
 }
 
- const CUSTOM_LINK_STYLE = {
-    connection: {
-        stroke: '#3c4260',
-        'stroke-width': 2,
-    },
+const CUSTOM_LINK_STYLE = {
     markerSource: {
         fill: '#4b4a67',
         stroke: '#4b4a67',
@@ -176,13 +195,18 @@ function onWorkspaceMounted(workspace) {
         width: 20,
         height: 12,
     },
-    labels: [{
-        attrs: {
-            text: {fill: '#3c4260'},
+    renderLink: () => ({
+        connection: {
+            stroke: '#3c4260',
+            'stroke-width': 2,
         },
-    }],
-    connector: {name: 'rounded'},
-    router: {name: 'orthogonal'},
+        label: {
+            attrs: {
+                rect: {},
+                text: {fill: '#3c4260'},
+            },
+        },
+    }),
 };
 
 const props = {
@@ -190,13 +214,13 @@ const props = {
     viewOptions: {
         typeStyleResolvers: [
             types => {
-              return {icon: 'ontodia-test-icon', color: 'red' };
+              return {icon: 'ontodia-test-icon', color: 'red'};
           }
         ],
-        linkStyleResolvers: [
+        linkTemplateResolvers: [
             types => {
               return CUSTOM_LINK_STYLE;
-          }
+            }
         ],
         templatesResolvers: [],
     }
@@ -207,18 +231,19 @@ container.id = 'root';
 document.body.appendChild(container);
 ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
 ```
-[Run example](https://jsfiddle.net/yf8jg0k0/5/)
+[Run example](https://jsfiddle.net/yf8jg0k0/22/)
 
 #### `ElementTemplate` example:
-* css:
 ```css
+/* element-template-example.css */
+
 html, body, #root {
-            height: 100%;
-            overflow: hidden;
-            margin: 0;
-            padding: 0;
-        }
-        
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
 .ontodia-test-icon::after {
   content: "+";
   font-weight: bold;
@@ -230,25 +255,26 @@ html, body, #root {
 }
 
 .example-template {
-    border-radius: 100px;
-    background-color: white;
-    border: 1px solid black;
-    width: 100px;
-    height: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    white-space: nowrap;
+  border-radius: 100px;
+  background-color: white;
+  border: 1px solid black;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-.example-template label {
-    overflow: hidden;
-    text-overflow: ellipsis;
+.example-template .example-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 ```
-* js:
 ```js
+/* element-template-example.js */
+
 function onWorkspaceMounted(workspace) {
     if (!workspace) { return; }
 
@@ -277,12 +303,10 @@ const props = {
     ref: onWorkspaceMounted,
     viewOptions: {
         typeStyleResolvers: [],
-        linkStyleResolvers: [],
+        linkTemplateResolvers: [],
         templatesResolvers: [
-            types => {
-              return ExampleTemplate;
-          }
-        ],
+            types => ExampleTemplate,
+        ]
     }
 };
 
@@ -292,14 +316,14 @@ document.body.appendChild(container);
 ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
 
 ```
-[Run example](https://jsfiddle.net/yf8jg0k0/6/)
+[Run example](https://jsfiddle.net/yf8jg0k0/23/)
 
 ## Extending the existing bundle
 The second way to extend a bundle, which Ontodia uses, is by creating new resolvers. Upon the initialization of Ontodia, (you can subscribe on specific events or just provide callBack into the workspace) use API of the `DiagramView` to extend the default bundles.
 ```ts
-Workspace: {
+class Workspace {
     ...
-    diagram: {
+    getDiagram(): {
         ...
         registerElementStyleResolver(resolver: TypeStyleResolver): TypeStyleResolver,
         unregisterElementStyleResolver(resolver: TypeStyleResolver): TypeStyleResolver,
@@ -316,14 +340,15 @@ Workspace: {
 ```
 
 #### `ElementTemplate` example:
-* css:
 ```css
+/* register-element-template-example.css */
+
 html, body, #root {
-            height: 100%;
-            overflow: hidden;
-            margin: 0;
-            padding: 0;
-        }
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
         
 .ontodia-test-icon::after {
   content: "+";
@@ -336,25 +361,26 @@ html, body, #root {
 }
 
 .example-template {
-    border-radius: 100px;
-    background-color: white;
-    border: 1px solid black;
-    width: 100px;
-    height: 100px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    white-space: nowrap;
+  border-radius: 100px;
+  background-color: white;
+  border: 1px solid black;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-.example-template label {
-    overflow: hidden;
-    text-overflow: ellipsis;
+.example-template .example-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 ```
-* js:
 ```js
+/* register-element-template-example.js */
+
 function onWorkspaceMounted(workspace) {
     if (!workspace) { return; }
 
@@ -378,7 +404,7 @@ function onWorkspaceMounted(workspace) {
 class ExampleTemplate extends React.Component {
     render() {
         return React.createElement('div', {className: 'example-template'},
-            React.createElement('label', {}, this.props.label)
+            React.createElement('div', {className: 'example-label'}, this.props.label)
         );
     }
 }
@@ -393,4 +419,4 @@ document.body.appendChild(container);
 ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
 ```
 
-[Run example](https://jsfiddle.net/yf8jg0k0/7/)
+[Run example](https://jsfiddle.net/yf8jg0k0/24/)
