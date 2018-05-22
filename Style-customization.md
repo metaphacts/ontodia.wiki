@@ -325,14 +325,14 @@ class Workspace {
     ...
     getDiagram(): {
         ...
-        registerElementStyleResolver(resolver: TypeStyleResolver): TypeStyleResolver,
-        unregisterElementStyleResolver(resolver: TypeStyleResolver): TypeStyleResolver,
+        registerElementStyleResolver(resolver: TypeStyleResolver)
+        unregisterElementStyleResolver(resolver: TypeStyleResolver)
         
-        registerTemplateResolver(resolver: TemplateResolver): TemplateResolver,
-        unregisterTemplateResolver(resolver: TemplateResolver): TemplateResolver,
+        registerTemplateResolver(resolver: TemplateResolver)
+        unregisterTemplateResolver(resolver: TemplateResolver)
         
-        registerLinkStyleResolver(resolver: LinkStyleResolver): LinkStyleResolver,
-        unregisterLinkStyleResolver(resolver: LinkStyleResolver): LinkStyleResolver,
+        registerLinkTemplateResolver(resolver: LinkTemplateResolver)
+        unregisterLinkTemplateResolver(resolver: LinkTemplateResolver)
         ...
     }
     ...
