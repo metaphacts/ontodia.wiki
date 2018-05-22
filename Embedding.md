@@ -45,7 +45,7 @@ To bootstrap Ontodia, you will have to include some other dependencies by yourse
 - React-DOM
 - Font Awesome fonts and CSS
 
-We've created [JSFiddle example](https://jsfiddle.net/yf8jg0k0/21/).
+We've created [JSFiddle example](https://jsfiddle.net/yf8jg0k0/25/).
 
 The resulting code will look like this:
 
@@ -60,9 +60,7 @@ The resulting code will look like this:
   <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/15.6.2/react-dom.js"></script>
 
   <style type="text/css">
-    html,
-    body,
-    #root {
+    html, body, #container {
       height: 100%;
       overflow: hidden;
       margin: 0;
@@ -73,32 +71,25 @@ The resulting code will look like this:
   <script type="text/javascript">
     //<![CDATA[
     window.onload = function () {
-      function onWorkspaceMounted(workspace) {
-        if (!workspace) { return; }
+        function onWorkspaceMounted(workspace) {
+            if (!workspace) { return; }
+            workspace.getModel().importLayout({        
+                dataProvider: new Ontodia.SparqlDataProvider({
+                    endpointUrl: 'https://library-ontodia-org.herokuapp.com/sparql',
+                    imagePropertyUris: [                
+                        'http://xmlns.com/foaf/0.1/img',
+                    ],
+                    queryMethod: Ontodia.SparqlQueryMethod.GET
+                }, Ontodia.OWLStatsSettings),
+            });
+        }
 
-        const model = workspace.getModel();
-
-        model.importLayout({
-          dataProvider: new Ontodia.SparqlDataProvider({
-            endpointUrl: 'https://library-ontodia-org.herokuapp.com/sparql',
-            imagePropertyUris: [
-              'http://xmlns.com/foaf/0.1/img',
-            ],
-            queryMethod: Ontodia.SparqlQueryMethod.GET
-          }, Ontodia.OWLStatsSettings),
-        });
-      }
-
-      const props = {
-        ref: onWorkspaceMounted,
-      };
-
-      const container = document.createElement('div');
-      container.id = 'root';
-      document.body.appendChild(container);
-      ReactDOM.render(React.createElement(Ontodia.Workspace, props), container)
-
-    }//]]>
+        ReactDOM.render(
+            React.createElement(Ontodia.Workspace, {ref: onWorkspaceMounted}),
+            document.getElementById('container')
+        );
+    }
+    //]]>
   </script>
 </head>
 
