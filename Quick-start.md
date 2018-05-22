@@ -1,6 +1,6 @@
 To quickly start experimenting with Ontodia, there are two options:
 
-- use prepared JSFiddle at https://jsfiddle.net/yf8jg0k0/2/
+- use prepared JSFiddle at https://jsfiddle.net/yf8jg0k0/21/
 - clone sources, compile and run it locally
 
 ## Run it locally
@@ -58,12 +58,8 @@ Point your browser to http://localhost:10444/sparql.html and you should see foll
 
 ### Modify page source
 
-To modify calls to Ontodia API, change file src/examples/sparql.ts - it will be recompiled and browser window would be updated automatically.
+To modify calls to Ontodia API, change [src/examples/sparql.ts](https://github.com/ontodia-org/ontodia/blob/master/src/examples/sparql.ts), it will be recompiled and browser window would be updated automatically.
 
 ### Terminate development server
 
 To close development center, send interrupt Ctrl+C (Cmd+C) in the console.
-
-
-
-
