@@ -9,7 +9,7 @@
 - [[Changing element and link templates]]
 - [[Loading and saving diagram|Load and Save]]
 
-## [[Elements and links customization|Templates]]
+## [[Style customization|Style customization]]
 
 ## [[Customizing data provider|SPARQL data provider]]
 
