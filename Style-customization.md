@@ -1,4 +1,4 @@
-# Elements and links customization
+# Style customization
 
 ## Description
 
