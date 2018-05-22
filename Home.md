@@ -1,17 +1,13 @@
 ## [[Quick start]]
 
-## [[Embedding into your application|Embedding]]
-
 ## Tutorials
 
-- [[Building and running|Build and run]]
-- [[Connecting to SPARQL endpoint|Connecting to SPARQL]]
-- [[Changing element and link templates]]
-- [[Loading and saving diagram|Load and Save]]
-
-## [[Style customization|Style customization]]
-
-## [[Customizing data provider|SPARQL data provider]]
+- ### [[Embedding into your application|Embedding]]
+- ### [[Building and running|Build and run]]
+- ### [[Connecting to SPARQL endpoint|Connecting to SPARQL]]
+- ### [[Loading and saving diagram|Load and Save]]
+- ### [[Style customization|Style customization]]
+- ### [[Customizing data provider|SPARQL data provider]]
 
 ## Contributing guidelines
 
