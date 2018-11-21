@@ -12,3 +12,5 @@
 * [[Style customization|Style customization]]
 * [[Customizing data provider|SPARQL data provider]]
 
+**Development Notes**
+* [[Diagram coordinate system|Coordinate systems]]
